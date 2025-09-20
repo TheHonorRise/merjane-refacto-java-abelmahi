@@ -38,4 +38,19 @@ public class Product {
 
     @Column(name = "season_end_date")
     private LocalDate seasonEndDate;
+
+    @Transient
+    public boolean hasStock() {
+        return getAvailable() > 0;
+    }
+
+    @Transient
+    public boolean isWithinCurrentSeason() {
+        return LocalDate.now().isAfter(getSeasonStartDate()) && LocalDate.now().isBefore(getSeasonEndDate());
+    }
+
+    @Transient
+    public boolean hasExpired() {
+        return getExpiryDate().isBefore(LocalDate.now());
+    }
 }
